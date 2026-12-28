@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keyflow — Local Typing Studio</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="topbar" id="topbar">
+      <div class="brand" id="brandHome" title="Keyflow Typing Studio">
+        <span class="brand-mark"></span>
+        <span class="brand-name">keyflow</span>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-page="infinite" role="tab">
+          <span class="tab-icon">∞</span> Infinite
+        </button>
+        <button class="nav-tab" data-page="timed" role="tab">
+          <span class="tab-icon">⏱</span> Timed
+        </button>
+        <button class="nav-tab" data-page="drills" role="tab">
+          <span class="tab-icon">◎</span> Problem Areas
+        </button>
+        <button class="nav-tab" data-page="insights" role="tab">
+          <span class="tab-icon">◈</span> Insights
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnCorpusModal" title="Corpus & Settings">
+          <span class="btn-label">Corpus</span>
+          <span class="pill-count" id="corpusCountBadge">—</span>
+        </button>
+        <button class="icon-btn" id="btnThemeToggle" title="Switch Theme (Twilight Slate / Soft Parchment)">
+          <span id="themeIcon">◐</span>
+          <span class="btn-label" id="themeLabel">Slate</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Views -->
+    <main class="main-stage">
+
+      <!-- ==================== INFINITE MODE ==================== -->
+      <section class="page active" id="page-infinite">
+        <div class="controls-bar" id="infinite-controls">
+          <div class="control-group">
+            <button class="toggle-chip active" data-mode="infinite" data-opt="uppercase">Aa Uppercase</button>
+            <button class="toggle-chip active" data-mode="infinite" data-opt="punctuation">., Punctuation</button>
+            <button class="toggle-chip" data-mode="infinite" data-opt="numbers">123 Numbers</button>
+            <button class="toggle-chip" data-mode="infinite" data-opt="special">@# Special</button>
+            <span class="divider"></span>
+            <button class="toggle-chip dev-chip" data-mode="infinite" data-opt="developer">&lt;/&gt; Developer</button>
+          </div>
+          <div class="control-group">
+            <button class="action-btn subtle" id="btnInfiniteSave" title="Save current run to history & reset">Save Run</button>
+            <button class="action-btn subtle" id="btnInfiniteReset" title="New text (Esc)">↻ Reset</button>
+          </div>
+        </div>
+
+        <div class="live-hud" id="infinite-hud">
+          <div class="hud-metric primary">
+            <span class="hud-value" id="inf-wpm">0</span>
+            <span class="hud-label">Net WPM</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-value" id="inf-raw">0</span>
+            <span class="hud-label">Raw WPM</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-value" id="inf-acc">100%</span>
+            <span class="hud-label">Accuracy</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-value" id="inf-bs">0</span>
+            <span class="hud-label">Backtracks</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-value" id="inf-time">0:00</span>
+            <span class="hud-label">Flow Time</span>
+          </div>
+        </div>
+
+        <div class="typing-card" id="infinite-typing-card" tabindex="0">
+          <div class="focus-hint" id="infinite-focus-hint">Click here or start typing to begin infinite flow</div>
+          <div class="typing-viewport" id="infinite-viewport">
+            <div class="caret" id="infinite-caret"></div>
+            <div class="typing-text" id="infinite-text"></div>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <span class="hint-text"><kbd>Esc</kbd> reset text · Telemetry auto-syncs to Problem Areas every 50 keystrokes</span>
+          <span class="sync-badge" id="inf-sync-badge">Ready</span>
+        </div>
+      </section>
+
+      <!-- ==================== TIMED MODE ==================== -->
+      <section class="page" id="page-timed">
+        <div class="controls-bar" id="timed-controls">
+          <div class="control-group time-selector">
+            <button class="time-pill" data-time="15">15s</button>
+            <button class="time-pill active" data-time="30">30s</button>
+            <button class="time-pill" data-time="60">60s</button>
+            <button class="time-pill" data-time="120">120s</button>
+          </div>
+          <div class="control-group">
+            <button class="toggle-chip active" data-mode="timed" data-opt="uppercase">Aa Uppercase</button>
+            <button class="toggle-chip active" data-mode="timed" data-opt="punctuation">., Punctuation</button>
+            <button class="toggle-chip" data-mode="timed" data-opt="numbers">123 Numbers</button>
+            <button class="toggle-chip" data-mode="timed" data-opt="special">@# Special</button>
+            <span class="divider"></span>
+            <button class="toggle-chip dev-chip" data-mode="timed" data-opt="developer">&lt;/&gt; Developer</button>
+          </div>
+          <div class="control-group">
+            <button class="action-btn subtle" id="btnTimedReset" title="Restart test (Esc)">↻ Restart</button>
+          </div>
+        </div>
+
+        <div class="live-hud" id="timed-hud">
+          <div class="hud-metric timer-accent">
+            <span class="hud-value" id="timed-remaining">30</span>
+            <span class="hud-label">Seconds</span>
+          </div>
+          <div class="hud-metric primary">
+            <span class="hud-value" id="timed-wpm">0</span>
+            <span class="hud-label">Net WPM</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-value" id="timed-raw">0</span>
+            <span class="hud-label">Raw WPM</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-value" id="timed-acc">100%</span>
+            <span class="hud-label">Accuracy</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-value" id="timed-bs">0</span>
+            <span class="hud-label">Backtracks</span>
+          </div>
+        </div>
+
+        <div class="typing-card" id="timed-typing-card" tabindex="0">
+          <div class="focus-hint" id="timed-focus-hint">Start typing — timer begins on your first keystroke</div>
+          <div class="typing-viewport" id="timed-viewport">
+            <div class="caret" id="timed-caret"></div>
+            <div class="typing-text" id="timed-text"></div>
+          </div>
+        </div>
+
+        <!-- Timed Result Summary Card -->
+        <div class="result-card hidden" id="timed-result-card">
+          <div class="result-header">
+            <div>
+              <span class="result-tag" id="res-mode-tag">Timed · 30s</span>
+              <h2>Session Complete</h2>
+            </div>
+            <div class="result-actions">
+              <button class="action-btn primary" id="btnTimedAgain">↻ New Run</button>
+              <button class="action-btn subtle" id="btnGoInsights">View Insights →</button>
+            </div>
+          </div>
+          <div class="result-grid">
+            <div class="res-box highlight">
+              <span class="res-num" id="res-net-wpm">0</span>
+              <span class="res-lbl">Net WPM</span>
+            </div>
+            <div class="res-box">
+              <span class="res-num" id="res-raw-wpm">0</span>
+              <span class="res-lbl">Raw WPM</span>
+            </div>
+            <div class="res-box">
+              <span class="res-num" id="res-accuracy">0%</span>
+              <span class="res-lbl">Accuracy</span>
+            </div>
+            <div class="res-box">
+              <span class="res-num" id="res-consistency">0%</span>
+              <span class="res-lbl">Consistency</span>
+            </div>
+            <div class="res-box">
+              <span class="res-num" id="res-mistakes">0</span>
+              <span class="res-lbl">Mistakes</span>
+            </div>
+            <div class="res-box">
+              <span class="res-num" id="res-backspaces">0</span>
+              <span class="res-lbl">Backtracks</span>
+            </div>
+          </div>
+          <div class="result-weak-row" id="res-weak-keys"></div>
+        </div>
+
+        <div class="stage-footer" id="timed-footer">
+          <span class="hint-text"><kbd>Esc</kbd> restart test · WPM & keystroke telemetry saved automatically on completion</span>
+        </div>
+      </section>
+
+      <!-- ==================== PROBLEM AREAS DRILL ==================== -->
+      <section class="page" id="page-drills">
+        <div class="drill-header-card">
+          <div class="drill-header-top">
+            <div>
+              <h2>Targeted Problem-Area Drill</h2>
+              <p class="muted-sub">Sentences ranked from your offline corpus (or optional local Ollama) to pack in your slowest & most mistyped keys and bigrams.</p>
+            </div>
+            <div class="drill-header-actions">
+              <button class="action-btn primary" id="btnDrillGenerate">↻ Generate Drill</button>
+            </div>
+          </div>
+
+          <div class="drill-targets-row">
+            <div class="target-group">
+              <span class="target-group-label">Detected Weak Keys:</span>
+              <div class="pill-list" id="drillWeakChars"></div>
+            </div>
+            <div class="target-group">
+              <span class="target-group-label">Weak Bigrams:</span>
+              <div class="pill-list" id="drillWeakBigrams"></div>
+            </div>
+          </div>
+
+          <div class="drill-options-row">
+            <div class="custom-target-input">
+              <label for="drillCustomKeys">Custom focus keys:</label>
+              <input type="text" id="drillCustomKeys" placeholder="e.g. q z p [ ]" maxlength="30" />
+            </div>
+            <div class="control-group">
+              <button class="toggle-chip active" id="btnDrillHighlight">✦ Highlight Targets</button>
+              <button class="toggle-chip dev-chip" id="btnDrillDev">&lt;/&gt; Developer</button>
+              <button class="toggle-chip" id="btnDrillOllama" title="Use local Ollama (127.0.0.1:11434) instead of offline corpus">⚡ Local Ollama</button>
+              <input type="text" id="drillOllamaModel" class="compact-input hidden" value="qwen2.5-coder:7b" title="Ollama model name" />
+            </div>
+          </div>
+        </div>
+
+        <div class="live-hud compact" id="drill-hud">
+          <div class="hud-metric primary">
+            <span class="hud-value" id="drill-wpm">0</span>
+            <span class="hud-label">Net WPM</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-value" id="drill-acc">100%</span>
+            <span class="hud-label">Accuracy</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-value" id="drill-bs">0</span>
+            <span class="hud-label">Backtracks</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-value" id="drill-source">Corpus</span>
+            <span class="hud-label">Generator</span>
+          </div>
+        </div>
+
+        <div class="typing-card" id="drill-typing-card" tabindex="0">
+          <div class="focus-hint" id="drill-focus-hint">Click here or start typing your targeted drill</div>
+          <div class="typing-viewport" id="drill-viewport">
+            <div class="caret" id="drill-caret"></div>
+            <div class="typing-text" id="drill-text"></div>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <span class="hint-text"><kbd>Esc</kbd> load fresh targeted text · All drill keystrokes update your mastery stats</span>
+        </div>
+      </section>
+
+      <!-- ==================== INSIGHTS & TRENDS ==================== -->
+      <section class="page" id="page-insights">
+        <div class="insights-header">
+          <div>
+            <h2>Insights &amp; Historical Trends</h2>
+            <p class="muted-sub">Track WPM progression, backtrack habits, and pinpoint exact keys &amp; bigrams slowing you down.</p>
+          </div>
+          <div class="control-group">
+            <div class="filter-pills" id="insightsFilterPills">
+              <button class="time-pill active" data-filter="timed" data-limit="0">Timed</button>
+              <button class="time-pill" data-filter="timed" data-limit="30">30s</button>
+              <button class="time-pill" data-filter="timed" data-limit="60">60s</button>
+              <button class="time-pill" data-filter="all" data-limit="0">All Modes</button>
+            </div>
+            <button class="action-btn subtle" id="btnRefreshInsights">↻ Refresh</button>
+          </div>
+        </div>
+
+        <!-- KPI Row -->
+        <div class="kpi-grid" id="insightsKpis">
+          <div class="kpi-card">
+            <span class="kpi-label">Average WPM</span>
+            <span class="kpi-val accent" id="kpi-avg-wpm">—</span>
+            <span class="kpi-sub" id="kpi-sessions-sub">0 sessions</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Personal Best</span>
+            <span class="kpi-val" id="kpi-best-wpm">—</span>
+            <span class="kpi-sub">Peak Net WPM</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Avg Accuracy</span>
+            <span class="kpi-val" id="kpi-avg-acc">—</span>
+            <span class="kpi-sub" id="kpi-mistakes-sub">0 mistakes</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Backtrack Rate</span>
+            <span class="kpi-val" id="kpi-bs-rate">—</span>
+            <span class="kpi-sub" id="kpi-bs-total">0 backspaces</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Avg Key Latency</span>
+            <span class="kpi-val" id="kpi-latency">—</span>
+            <span class="kpi-sub" id="kpi-chars-total">0 chars logged</span>
+          </div>
+        </div>
+
+        <!-- WPM & Accuracy Trend Chart -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>WPM &amp; Accuracy Trend</h3>
+            <div class="chart-legend">
+              <span class="legend-item"><i class="dot wpm"></i>Net WPM</span>
+              <span class="legend-item"><i class="dot raw"></i>Raw WPM</span>
+              <span class="legend-item"><i class="dot acc"></i>Accuracy %</span>
+            </div>
+          </div>
+          <div class="chart-wrapper" id="trendChartContainer">
+            <div class="empty-state">Complete a timed run to visualize your WPM trend.</div>
+          </div>
+        </div>
+
+        <!-- Interactive Keyboard Heatmap -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h3>Keyboard Problem Heatmap</h3>
+              <p class="muted-sub small">Hover any key for exact hit count, error %, backtrack count, and latency.</p>
+            </div>
+            <div class="filter-pills" id="heatmapModePills">
+              <button class="time-pill active" data-hmode="problem">Composite</button>
+              <button class="time-pill" data-hmode="error">Error %</button>
+              <button class="time-pill" data-hmode="latency">Latency</button>
+              <button class="time-pill" data-hmode="backtrack">Backtracks</button>
+            </div>
+          </div>
+          <div class="keyboard-heatmap" id="keyboardHeatmap"></div>
+          <div class="heatmap-inspector" id="heatmapInspector">
+            Hover a key on the keyboard above to inspect its telemetry.
+          </div>
+        </div>
+
+        <!-- Problem Breakdown Grid -->
+        <div class="analytics-3col">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>Top Problem Keys</h3>
+              <button class="link-btn" id="btnDrillFromInsights">Practice these →</button>
+            </div>
+            <div class="metric-list" id="listProblemKeys"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>Slowest / Tricky Bigrams</h3>
+            </div>
+            <div class="metric-list" id="listProblemBigrams"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>Top Confusion Pairs</h3>
+            </div>
+            <div class="metric-list" id="listConfusionPairs"></div>
+          </div>
+        </div>
+
+        <!-- Recent Sessions Table -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>Recent Sessions</h3>
+          </div>
+          <div class="table-scroll">
+            <table class="sessions-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Mode</th>
+                  <th>Net WPM</th>
+                  <th>Raw</th>
+                  <th>Accuracy</th>
+                  <th>Mistakes / Backtracks</th>
+                  <th>Options</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="recentSessionsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Corpus & Settings Modal -->
+  <div class="modal-backdrop hidden" id="corpusModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Corpus &amp; Preferences</h3>
+        <button class="icon-btn" id="btnCloseModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <div>
+            <strong>Strict Backspace</strong>
+            <p class="muted-sub small">Prevent backspacing into already-completed words.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="optStrictBackspace" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Focus Dimming</strong>
+            <p class="muted-sub small">Gently dim navigation bar while actively typing.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="optFocusDim" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <hr class="modal-divider" />
+
+        <div class="corpus-status">
+          <h4>Offline Corpus Pool</h4>
+          <p class="muted-sub small">Drop any <code>.txt</code> or <code>.md</code> files into <code>keyflow/corpora/</code> or run <code>python3 import_corpus.py --gutenberg</code> to add 15,000+ unique sentences.</p>
+          <div class="corpus-stats-grid" id="modalCorpusStats"></div>
+          <div class="corpus-sources-list" id="modalCorpusSources"></div>
+          <div class="modal-actions-row">
+            <button class="action-btn primary" id="btnReloadCorpus">↻ Reload Corpora Folder</button>
+            <button class="action-btn subtle" id="btnResetSeen">Reset Seen History</button>
+            <button class="action-btn danger" id="btnResetAllStats">Clear All Stats</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/engine.js"></script>
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/drills.js"></script>
+</body>
+</html>

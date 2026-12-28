@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local SQLite database & WAL runtime files
+keyflow.db
+keyflow.db-wal
+keyflow.db-shm
+*.sqlite3
+
+# User-imported / downloaded corpora (keep corpora/README.txt tracked)
+corpora/*.txt
+corpora/*.md
+!corpora/README.txt
+
+# Environment & local config
+.env
+.env.*
+
+# Logs
+*.log
+
+# Editors & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
